@@ -1,55 +1,113 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>My First VR World</title>
-    <meta charset="utf-8">
-    <script src="https://aframe.io/releases/1.7.1/aframe.min.js"></script>
+  <meta charset="utf-8">
+  <title>VR Room Explorer</title>
+
+  <script src="https://aframe.io/releases/1.7.1/aframe.min.js"></script>
+
+  <script>
+    AFRAME.registerComponent('portal', {
+      schema: {
+        destination: {type: 'string'}
+      },
+
+      init: function () {
+        this.el.addEventListener('click', () => {
+          const destination = this.data.destination;
+
+          // Hide both rooms and disable their interactions
+          document.querySelectorAll('.room').forEach(room => {
+            room.setAttribute('visible', false);
+
+            room.querySelectorAll('.clickable').forEach(portal => {
+              portal.classList.remove('active-portal');
+            });
+          });
+
+          // Show destination room
+          const room = document.querySelector('#' + destination);
+          room.setAttribute('visible', true);
+
+          // Enable its portals
+          room.querySelectorAll('.clickable').forEach(portal => {
+            portal.classList.add('active-portal');
+          });
+        });
+      }
+    });
+  </script>
 </head>
 
 <body>
-    <a-scene>
 
-        <!-- Ground
-        <a-plane
-            position="0 0 0"
-            rotation="-90 0 0"
-            width="100"
-            height="100"
-            color="#7BC8A4">
-        </a-plane>
-        -->
-        <!-- Sky -->
-        <a-sky src="sky.jpeg"></a-sky>
+<a-scene cursor="rayOrigin: mouse"
+         raycaster="objects: .active-portal">
 
-        <!-- Red box -->
-        <a-box
-            position="-2 1 -4"
-            color="red"
-            depth="1"
-            height="2"
-            width="1">
-        </a-box>
+  <!-- ROOM 1 -->
+  <a-entity id="room1" class="room">
 
-        <!-- Blue sphere -->
-        <a-sphere
-            position="0 1.5 -5"
-            radius="1"
-            color="blue">
-        </a-sphere>
+    <a-sky color="#87CEEB"></a-sky>
 
-        <!-- Yellow cylinder -->
-        <a-cylinder
-            position="2 1 -4"
-            radius="0.5"
-            height="2"
-            color="yellow">
-        </a-cylinder>
+    <a-plane rotation="-90 0 0"
+             width="20" height="20"
+             color="#777777"></a-plane>
 
-        <!-- Camera -->
-        <a-entity position="0 1.6 0">
-            <a-camera></a-camera>
-        </a-entity>
+    <a-box position="-1 1 -3"
+           color="blue"></a-box>
 
-    </a-scene>
+    <!-- Portal to Room 2 -->
+    <a-box position="1 1.5 -3"
+           width="1.5" height="2.5" depth="0.2"
+           color="green"
+           class="clickable active-portal"
+           portal="destination: room2">
+    </a-box>
+
+  </a-entity>
+
+
+  <!-- ROOM 2 -->
+  <a-entity id="room2" class="room" visible="false">
+
+    <a-sky color="#222244"></a-sky>
+
+    <a-plane rotation="-90 0 0"
+             width="20" height="20"
+             color="#444444"></a-plane>
+
+    <a-sphere position="-1 1.5 -3"
+              radius="0.8"
+              color="red"></a-sphere>
+
+    <!-- Portal back to Room 1 -->
+    <a-box position="1 1.5 -3"
+           width="1.5" height="2.5" depth="0.2"
+           color="orange"
+           class="clickable"
+           portal="destination: room1">
+    </a-box>
+
+  </a-entity>
+
+
+  <!-- CAMERA -->
+  <a-entity camera
+            look-controls
+            wasd-controls
+            position="0 1.6 0">
+  </a-entity>
+
+  <!-- VR CONTROLLERS -->
+  <a-entity laser-controls="hand: right"
+            raycaster="objects: .active-portal">
+  </a-entity>
+
+  <a-entity laser-controls="hand: left"
+            raycaster="objects: .active-portal">
+  </a-entity>
+
+</a-scene>
+
 </body>
 </html>
