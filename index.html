@@ -1,10 +1,55 @@
 <!DOCTYPE html>
 <html>
-   <head>
-      <title>My Cool Website</title>
-   </head>
-   <body>
-      <h1>Welcome to my website!</h1>
-      <p>How was your day?</p>
-   </body>
+<head>
+    <title>My First VR World</title>
+    <meta charset="utf-8">
+    <script src="https://aframe.io/releases/1.7.1/aframe.min.js"></script>
+</head>
+
+<body>
+    <a-scene>
+
+        <!-- Ground -->
+        <a-plane
+            position="0 0 0"
+            rotation="-90 0 0"
+            width="100"
+            height="100"
+            color="#7BC8A4">
+        </a-plane>
+
+        <!-- Sky -->
+        <a-sky color="#87CEEB"></a-sky>
+
+        <!-- Red box -->
+        <a-box
+            position="-2 1 -4"
+            color="red"
+            depth="1"
+            height="2"
+            width="1">
+        </a-box>
+
+        <!-- Blue sphere -->
+        <a-sphere
+            position="0 1.5 -5"
+            radius="1"
+            color="blue">
+        </a-sphere>
+
+        <!-- Yellow cylinder -->
+        <a-cylinder
+            position="2 1 -4"
+            radius="0.5"
+            height="2"
+            color="yellow">
+        </a-cylinder>
+
+        <!-- Camera -->
+        <a-entity position="0 1.6 0">
+            <a-camera></a-camera>
+        </a-entity>
+
+    </a-scene>
+</body>
 </html>
